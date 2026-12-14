@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>Banquet Legends 0.58</title><style>*{box-sizing:border-box}body{margin:0;background:#172a31;color:white;font:15px system-ui;overflow:hidden}canvas{display:block;touch-action:none}header{position:absolute;top:0;left:0;right:0;padding:12px;background:#142831dc;display:flex;justify-content:space-between;align-items:center;gap:8px}button{border:0;border-radius:12px;background:#f4d18b;color:#172a31;padding:12px;font-weight:bold;touch-action:none}#hint{position:absolute;top:70px;left:12px;background:#142831cc;padding:8px;border-radius:8px}#joy{position:absolute;bottom:24px;left:24px;width:116px;height:116px;border:2px solid #ffffff88;border-radius:50%;background:#14283188;touch-action:none}#knob{position:absolute;left:36px;top:36px;width:40px;height:40px;background:#fff9;border-radius:50%;pointer-events:none}#act{position:absolute;bottom:42px;right:24px;width:100px;height:75px}#labels{position:absolute;inset:0;pointer-events:none}.tag{position:absolute;transform:translate(-50%,-100%);white-space:nowrap;background:#172a31df;border-radius:8px;padding:4px 7px;font-size:12px}#error{position:absolute;top:40%;width:100%;text-align:center}select{max-width:110px;padding:8px;background:#fff;border-radius:8px}#teamPanel{position:absolute;top:110px;right:10px;background:#142831ef;padding:12px;border-radius:12px;max-height:55vh;overflow:auto;z-index:5}#teamPanel div{margin:6px}header{flex-wrap:wrap}#hint{top:100px}header{z-index:4;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:thin;padding:8px}header>*{flex:none;white-space:nowrap}header button{padding:10px}#hint{top:66px;max-width:90vw;pointer-events:none}#teamPanel{top:108px}body>div[style*="z-index"]{max-height:55vh;overflow:auto;max-width:94vw}#error{pointer-events:none}@media(max-width:700px){header strong{font-size:12px}#hint{font-size:12px}.tag{font-size:10px}} </style><header><strong>BANQUET LEGENDS · 0.58</strong><span id="stats">03:00 · 0/20</span><select id="event"><option>Coffee Break</option><option>Lunch</option><option>Apero</option><option>Dinner</option></select><button id="team">Team</button><button id="start">Start shift</button></header><div id="hint">Free roam · Explore the hotel. Start shift for service missions.</div><div id="teamPanel" hidden></div><div id="labels"></div><div id="joy"><div id="knob"></div></div><button id="act">ACTION</button><div id="error"></div><script type="module">
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>Banquet Legends 0.59</title><style>*{box-sizing:border-box}body{margin:0;background:#172a31;color:white;font:15px system-ui;overflow:hidden}canvas{display:block;touch-action:none}header{position:absolute;top:0;left:0;right:0;padding:12px;background:#142831dc;display:flex;justify-content:space-between;align-items:center;gap:8px}button{border:0;border-radius:12px;background:#f4d18b;color:#172a31;padding:12px;font-weight:bold;touch-action:none}#hint{position:absolute;top:70px;left:12px;background:#142831cc;padding:8px;border-radius:8px}#joy{position:absolute;bottom:24px;left:24px;width:116px;height:116px;border:2px solid #ffffff88;border-radius:50%;background:#14283188;touch-action:none}#knob{position:absolute;left:36px;top:36px;width:40px;height:40px;background:#fff9;border-radius:50%;pointer-events:none}#act{position:absolute;bottom:42px;right:24px;width:100px;height:75px}#labels{position:absolute;inset:0;pointer-events:none}.tag{position:absolute;transform:translate(-50%,-100%);white-space:nowrap;background:#172a31df;border-radius:8px;padding:4px 7px;font-size:12px}#error{position:absolute;top:40%;width:100%;text-align:center}select{max-width:110px;padding:8px;background:#fff;border-radius:8px}#teamPanel{position:absolute;top:110px;right:10px;background:#142831ef;padding:12px;border-radius:12px;max-height:55vh;overflow:auto;z-index:5}#teamPanel div{margin:6px}header{flex-wrap:wrap}#hint{top:100px}header{z-index:4;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:thin;padding:8px}header>*{flex:none;white-space:nowrap}header button{padding:10px}#hint{top:66px;max-width:90vw;pointer-events:none}#teamPanel{top:108px}body>div[style*="z-index"]{max-height:55vh;overflow:auto;max-width:94vw}#error{pointer-events:none}@media(max-width:700px){header strong{font-size:12px}#hint{font-size:12px}.tag{font-size:10px}} </style><header><strong>BANQUET LEGENDS · 0.59</strong><span id="stats">03:00 · 0/20</span><select id="event"><option>Coffee Break</option><option>Lunch</option><option>Apero</option><option>Dinner</option></select><button id="team">Team</button><button id="start">Start shift</button></header><div id="hint">Free roam · Explore the hotel. Start shift for service missions.</div><div id="teamPanel" hidden></div><div id="labels"></div><div id="joy"><div id="knob"></div></div><button id="act">ACTION</button><div id="error"></div><script type="module">
 import * as T from 'https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js';
 const scene=new T.Scene();scene.background=new T.Color(0x243b42);const camera=new T.PerspectiveCamera(65,innerWidth/innerHeight,.1,400);camera.position.set(15,19,21);camera.lookAt(0,0,0);const renderer=new T.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;document.body.prepend(renderer.domElement);scene.add(new T.HemisphereLight(0xfff4df,0x536a75,2));const sun=new T.DirectionalLight(0xffe5c4,3);sun.position.set(-7,14,8);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-35;sun.shadow.camera.right=25;sun.shadow.camera.top=13;sun.shadow.camera.bottom=-13;scene.add(sun);
 const mat=c=>new T.MeshStandardMaterial({color:c,roughness:.78,metalness:.03});function mesh(g,c,p,x,y,z){const m=new T.Mesh(g,mat(c));m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;p.add(m);return m}const box=(p,c,x,y,z,w,h,d)=>mesh(new T.BoxGeometry(w,h,d),c,p,x,y,z);const sphereCache=new Map();const ball=(p,c,x,y,z,r)=>{if(!sphereCache.has(r))sphereCache.set(r,new T.SphereGeometry(r,16,12));return mesh(sphereCache.get(r),c,p,x,y,z)};const cyl=(p,c,x,y,z,r,h)=>mesh(new T.CylinderGeometry(r,r,h,24),c,p,x,y,z);
@@ -14,22 +14,37 @@ function paintFace(name,skin,hair,variant){
  c.fillStyle=hex(skin);c.fillRect(0,0,1024,512);c.translate(256,256);
  function oval(x,y,w,h,color){c.fillStyle=color;c.beginPath();c.ellipse(x,y,w,h,0,0,Math.PI*2);c.fill()}
  function arc(x,y,u,v,r,t,width,color){c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(u,v,r,t);c.lineWidth=width;c.lineCap='round';c.strokeStyle=color;c.stroke()}
- const beard=['Liners','Victor','Prince','Gurdeep'].indexOf(name),dark=hex(hair);
- if(beard>=0){
- c.fillStyle=dark;c.beginPath();c.moveTo(-230,-25);c.bezierCurveTo(-135,-48,-153,85,-62,87);c.quadraticCurveTo(0,124,62,87);c.bezierCurveTo(153,85,135,-48,230,-25);c.lineTo(230,256);c.lineTo(-230,256);c.fill();
- for(const a of [-1,1])arc(a*6,46,a*30,44,a*54,66,beard===1?15:10,dark)
+ const dark=hex(hair),victor=name==='Victor',shock=name==='Shintaro',cool=name==='Liners',female=['Alysha','Naomi'].includes(name);
+ const lined=['Liners','Victor','Gurdeep','Prince'].includes(name);
+ if(lined){
+ c.save();c.globalAlpha=victor?.57:cool?.83:1;c.fillStyle=dark;
+ c.beginPath();c.moveTo(-248,-76);c.bezierCurveTo(-135,-90,-160,80,-67,85);c.quadraticCurveTo(0,124,67,85);c.bezierCurveTo(160,80,135,-90,248,-76);c.lineTo(248,260);c.lineTo(-248,260);c.fill();c.restore();
+ for(const a of [-1,1])arc(a*4,43,a*29,36,a*54,55,victor?8:13,dark)
  }
- const female=['Alysha','Naomi'].includes(name),smile=name==='Victor'||female?22:14;
  for(const a of [-1,1]){
- const x=a*(name==='Victor'?65:58+variant%3*2),y=-14;
- const tint=c.createRadialGradient(x,30,0,x,30,36);tint.addColorStop(0,'#dd614552');tint.addColorStop(1,'#dd614500');oval(x,30,36,36,tint);
- oval(x,y,25,19,'#fff6e7');oval(x-a*2,y,15,18,name==='Naomi'?'#4a746f':name==='Liners'?'#795333':'#563928');oval(x-a*2,y,10,14,'#201920');oval(x-6,y-7,4.7,4.7,'white');oval(x+5,y+6,2,2,'#f9d692');
- arc(x-25,y-2,x,y-39,x+25,y-2,female?5:3,'#382323');
- arc(x-a*22,-48,x,-61-variant%4*3,x+a*25,-47,female?6:10,name==='Naomi'?'#916136':dark);
+ const x=a*(victor?65:59),y=-14;
+ const tint=c.createRadialGradient(x,28,0,x,28,40);tint.addColorStop(0,'#de583c70');tint.addColorStop(1,'#de583c00');oval(x,28,40,40,tint);
+ if(victor){arc(x-25,-8,x,-25,x+25,-8,6,'#502d23');arc(x-16,1,x,7,x+16,1,2,'#ab6550')}
+ else if(cool){
+ c.save();c.translate(x,y);c.scale(a,1);const lens=c.createLinearGradient(0,-33,0,34);lens.addColorStop(0,'#0c1424');lens.addColorStop(1,'#344355');
+ c.beginPath();c.moveTo(-49,-23);c.quadraticCurveTo(3,-32,66,-25);c.lineTo(59,9);c.bezierCurveTo(56,39,-31,41,-41,13);c.closePath();c.fillStyle=lens;c.fill();c.lineWidth=7;c.strokeStyle='#101119';c.stroke();arc(-26,-15,0,-20,37,-16,4,'#8194a2');c.restore();arc(-12,-26,0,-31,12,-26,9,'#14151c');arc(a*115,-32,a*180,-34,a*240,-15,10,'#11121a')
+ }else{
+ const ry=shock?26:name==='Ashish'?14:20,dx=name==='Alysha'?-6:0;
+ oval(x,y,26,ry,'#fffbef');oval(x+dx,y,15,ry*.94,name==='Naomi'?'#536e68':'#583124');oval(x+dx,y,10,ry*.76,'#201820');oval(x+dx-5,y-6,5,5,'white');oval(x+dx+5,y+5,2,2,'#f9d692');
+ arc(x-26,y,x,y-ry*2,x+26,y,female?5:3,'#382323');
  if(female)arc(x+a*20,-23,x+a*28,-22,x+a*31,-30,4,'#322122');
  }
- arc(-35,62,0,62+smile,35,62,10,female?'#a63c49':'#783733');
- arc(-28,62,0,62+smile*.8,28,62,5,'#fff6e4');
+ const lift=shock?22:name==='Gurdeep'&&a<0?13:0;
+ arc(x-a*23,-47-lift,x,-67-lift,x+a*26,-47-lift,female?6:9,name==='Naomi'?'#916136':dark);
+ }
+ if(shock){oval(0,68,27,34,'#8a403f');oval(0,68,23,30,'#391821');oval(0,86,16,9,'#e07777');oval(0,46,17,5,'#fff7ea')}
+ else if(victor||cool||name==='Prince'){
+ arc(-37,59,0,victor?87:77,39,victor?54:60,7,'#6d3029');arc(-24,63,0,77,26,62,3,'#ffdfcb')
+ }else{
+ const r=name==='Ashish'||name==='Naomi'||name==='Gurdeep'?55:41;
+ c.beginPath();c.moveTo(-r,51);c.quadraticCurveTo(0,63,r,51);c.bezierCurveTo(r*.6,103,-r*.6,103,-r,51);c.fillStyle='#521f2a';c.fill();c.strokeStyle=female?'#ae444c':'#85392e';c.lineWidth=4;c.stroke();
+ c.beginPath();c.moveTo(-r+4,54);c.quadraticCurveTo(0,65,r-4,54);c.quadraticCurveTo(0,95,-r+4,54);c.fillStyle='#fff9ed';c.fill();oval(0,83,17,4,'#ef8880')
+ }
  const map=new T.CanvasTexture(canvas);map.colorSpace=T.SRGBColorSpace;portraits.set(key,map);return map
 }
 const headShape=new T.SphereGeometry(1,48,32);
@@ -41,35 +56,53 @@ function headModel(parent,name,skin,hair,fw,fh,fd,variant){
  const w=head.scale.x,t=head.scale.y,d=head.scale.z;
  oval(skin,0,-.051,d*.975,.048,.056,.055);
  for(const a of [-1,1]){oval(skin,a*w,-.022,0,.057,.094,.065);oval(0xb96e56,a*(w+.016),-.02,.05,.027,.052,.017)}
- const prince=name==='Prince',col=prince?0x222b40:hair;
- oval(col,0,t*.43,-d*.18,w*1.055,t*.68,d*.99);
- for(const a of [-1,1])oval(col,a*w*.91,.13,-.035,.064,.174,.172);
- if(prince){
- oval(col,0,.337,0,.422,.267,.422);
- for(const a of [-1,1])oval(0x36415b,a*.14,.31,.25,.275,.104,.154).rotation.z=a*.42;
- oval(col,0,.57,-.03,.155,.105,.14)
- }else if(name==='Victor'||variant===4){
- for(let i=-3;i<=3;i++)oval(hair,i*w*.24,t*(.79-.035*i*i),.153,.133,.144,.155)
- }else if(name!=='Ashish'){
- const dir=name==='Naomi'||variant===2?-1:1;
- oval(hair,-dir*w*.24,t*.70,.156,w*.82,t*.33,.212).rotation.z=dir*.31;
- oval(hair,dir*w*.60,t*.58,.126,w*.48,t*.35,.18).rotation.z=-dir*.51
+ const prince=name==='Prince',col=prince?0x171824:hair;
+ if(name!=='Ashish'){
+ oval(col,0,t*.41,-d*.18,w*1.045,t*(name==='Liners'?.63:.71),d*.99);
+ for(const a of [-1,1])oval(col,a*w*.91,.13,-.05,.057,.151,.163)
  }
- if(name==='Naomi'||(!name&&variant===3))for(const a of [-1,1])oval(hair,a*w*.94,-.062,-.126,.113,.397,.204);
- if(name==='Alysha'){oval(hair,0,.28,-.37,.194,.198,.211);oval(hair,0,-.14,-.395,.114,.36,.127)}
- if(['Liners','Naomi','Shintaro','Prince'].includes(name)){
+ if(prince){
+ oval(col,0,.337,0,.445,.282,.436);
+ for(let i=0;i<3;i++)for(const a of [-1,1])oval(i===1?0x282937:0x202131,a*.163,.302+i*.061,.245-i*.044,.305,.074,.154).rotation.z=a*.54;
+ oval(col,0,.56,-.065,.176,.105,.147)
+ }else if(name==='Victor'){
+ for(const a of [-1,1]){
+ oval(0x79432a,a*w*.51,.342,.137,.272,.156,.22).rotation.z=-a*.44;
+ oval(0x965938,a*w*.49,.413,.235,.212,.085,.097).rotation.z=-a*.47;
+ oval(hair,a*w*.93,.18,.016,.102,.179,.144)
+ }
+ }else if(name==='Liners'){
+ oval(hair,0,.376,-.036,.357,.136,.323);
+ for(let i=-3;i<=3;i++)oval(hair,i*.077,.419-i*i*.006,.116,.096,.07,.119)
+ }else if(name==='Alysha'){
+ oval(hair,0,.41,-.303,.21,.206,.215);oval(hair,.19,.015,-.428,.137,.481,.143).rotation.z=.35;
+ for(const a of [-1,1])oval(0xfbc661,a*w*1.043,-.101,.057,.021,.03,.021)
+ }else if(name==='Naomi'){
+ oval(hair,0,.105,-.335,.282,.346,.197);
+ for(const a of [-1,1]){
+ oval(hair,a*w*.54,.347,.141,.225,.115,.188).rotation.z=-a*.57;
+ oval(0xf2cd91,a*w*.89,.084,.107,.047,.279,.072).rotation.z=a*.14
+ }
+ }else if(name!=='Ashish'){
+ const dir=name==='Gurdeep'?-1:1;
+ oval(hair,-dir*w*.24,t*.72,.156,w*.88,t*.34,.212).rotation.z=dir*.31;
+ oval(hair,dir*w*.60,t*.60,.126,w*.54,t*.38,.18).rotation.z=-dir*.51;
+ if(name==='Shintaro')for(let i=0;i<4;i++)oval(i%2?hair:0x382629,-.134+i*.069,.46,.099,.075,.174-i*.015,.121).rotation.z=.65;
+ if(name==='Gurdeep')for(const a of [-1,1])oval(hair,a*.34,.178,.128,.093,.174,.132).rotation.z=a*.35
+ }
+ if(['Naomi','Shintaro','Prince'].includes(name)){
  const frame=name==='Naomi'?0xb48b52:0x29252b;
  for(const a of [-1,1]){
- const ring=mesh(new T.TorusGeometry(.112,.011,8,32),frame,h,a*w*.39,.038,d*.966);
- ring.scale.y=.81;ring.rotation.y=a*.32;
+ const ring=mesh(new T.TorusGeometry(name==='Shintaro'?.124:.112,name==='Naomi'?.006:.012,8,32),frame,h,a*w*.39,.038,d*.966);
+ ring.scale.y=name==='Shintaro'?.96:.8;ring.rotation.y=a*.32;
  box(h,frame,a*w*.835,.052,.173,.017,.018,.38).rotation.y=-a*.22
  }
  box(h,frame,0,.05,d*1.045,w*.25,.014,.017)
  }
  return h
 }
-function person(name,color,x,z,skin=0xdca77c){let g=new T.Group();g.userData.visibilityRole=name?'staff':'guest';scene.add(g);g.position.set(x,0,z);const arms=[];const staff=!!name,liner=name==='Liners',victor=name==='Victor',gur=name==='Gurdeep';if(staff)color=liner?0x204b89:name==='Ashish'?0x192b43:0x34343b;let legs=[-.16,.16].map(a=>{let l=new T.Group();g.add(l);l.position.set(a,.49,0);box(l,color,0,-.22,0,.24,.45,.26);box(l,0x191b20,0,-.43,.08,.25,.13,.38);return l});let torso=ball(g,color,0,.85,0,.43);torso.scale.set(.86,1.05,.58);if(staff){box(g,0xfaf7ed,0,.97,.24,.23,.43,.035);let tie=box(g,liner?0x233c65:0x33333b,0,.95,.27,.07,.31,.025);for(let a of [-1,1]){let lap=box(g,color,a*.15,1.02,.26,.12,.32,.04);lap.rotation.z=a*.35;}box(g,0xd4b56e,.22,.98,.25,.13,.055,.025)}const face={Liners:[.84,1.15,.94,0x30241e,.14,.075],Ashish:[1.03,1.02,.94,0x29201c,.15,.065],Alysha:[.83,1.12,.9,0x211c20,.14,.085],Naomi:[.82,1.13,.88,0xd6ad69,.14,.075],Gurdeep:[.96,1.02,.96,0x28201d,.15,.09],Victor:[1.12,1.02,.99,0x63422c,.15,.065],Shintaro:[.86,1.12,.88,0x201d1b,.14,.095],Prince:[.91,1.12,.94,0x211d1a,.14,.075]}[name]||[.92,1,.9,0x49392c,.14,.075];const [fw,fh,fd,hc]=face;headModel(g,name,skin,hc,fw,fh,fd,Math.abs(Math.round(x+z))%5);for(const a of [-1,1]){let arm=ball(g,staff&&!liner&&!['Ashish','Alysha','Naomi'].includes(name)?0xf4f1e9:color,a*.43,.83,0,.15);arm.scale.set(.85,2,.9);let hand=ball(g,skin,a*.45,.55,.04,.11);arms.push({arm,hand})}return {g,legs,name,arms}}
-const player=person('Liners',0x183d78,0,4),helpers=[person('Victor',0x8e4e3b,-6,-2),person('Gurdeep',0x3d7690,6,-2,0xb77c52),person('Alysha',0x34343b,-8,2,0xc58f6b),person('Ashish',0x34343b,8,2,0xa66e49),person('Naomi',0x34343b,-4,-3,0xf0c6a3),person('Shintaro',0x34343b,4,-3,0xe5b48b),person('Prince',0x34343b,0,-3,0xb98259)];const types=['Coffee','Water','Juice','Croissant'],colors=[0x74412a,0x86c8ed,0xffa229,0xe5b35d];const stations=types.map((name,i)=>{let x=-6+i*4,z=-5.5;box(scene,0x674b39,x,.55,z,3,1.1,1.2);box(scene,0xf4e4c8,x,1.15,z,3.1,.15,1.3);for(let j=-1;j<=1;j++)cyl(scene,colors[i],x+j*.55,1.4,z,.18,.35);return {x,z,name,i}});const tables=[[-6,0],[-2,0],[2,0],[6,0],[-3,4],[3,4]].map(([x,z],i)=>{cyl(scene,0x805c40,x,.45,z,.18,.9);cyl(scene,0xfff0d8,x,.95,z,1.05,.18);for(let a of [-1,1]){conferenceChair(scene,x+a*1.35,0,z,-a*Math.PI/2);let p=person('',i%2?0xa36a83:0x527e78,x+a*1.35,z);p.g.rotation.y=-a*Math.PI/2;p.g.scale.setScalar(.78)}return {x,z,order:i%4,at:0}});
+function person(name,color,x,z,skin=0xdca77c){let g=new T.Group();g.userData.visibilityRole=name?'staff':'guest';scene.add(g);g.position.set(x,0,z);const arms=[];const staff=!!name,liner=name==='Liners',victor=name==='Victor',gur=name==='Gurdeep';if(staff)color=liner?0x1b3762:name==='Ashish'?0x192b43:name==='Alysha'?0x1b2135:0x34343b;let legs=[-.16,.16].map(a=>{let l=new T.Group();g.add(l);l.position.set(a,.49,0);box(l,color,0,-.22,0,.24,.45,.26);box(l,0x191b20,0,-.43,.08,.25,.13,.38);return l});let torso=ball(g,color,0,.85,0,.43);torso.scale.set(.86,1.05,.58);if(staff){box(g,0xfaf7ed,0,.97,.24,.23,.43,.035);let tie=box(g,liner?0x233c65:0x33333b,0,.95,.27,.07,.31,.025);for(let a of [-1,1]){let lap=box(g,color,a*.15,1.02,.26,.12,.32,.04);lap.rotation.z=a*.35;}box(g,0xd4b56e,.22,.98,.25,.13,.055,.025)}const face={Liners:[.84,1.15,.94,0x251d1b,.14,.075],Ashish:[1.03,1.02,.94,0x29201c,.15,.065],Alysha:[.83,1.12,.9,0x211c20,.14,.085],Naomi:[.82,1.13,.88,0xd6ad69,.14,.075],Gurdeep:[.96,1.02,.96,0x28201d,.15,.09],Victor:[1.12,1.02,.99,0x693d29,.15,.065],Shintaro:[.86,1.12,.88,0x201d1b,.14,.095],Prince:[.91,1.12,.94,0x211d1a,.14,.075]}[name]||[.92,1,.9,0x49392c,.14,.075];const [fw,fh,fd,hc]=face;headModel(g,name,skin,hc,fw,fh,fd,Math.abs(Math.round(x+z))%5);for(const a of [-1,1]){let arm=ball(g,staff&&!liner&&!['Ashish','Alysha','Naomi'].includes(name)?0xf4f1e9:color,a*.43,.83,0,.15);arm.scale.set(.85,2,.9);let hand=ball(g,skin,a*.45,.55,.04,.11);arms.push({arm,hand})}return {g,legs,name,arms}}
+const player=person('Liners',0x183d78,0,4),helpers=[person('Victor',0x8e4e3b,-6,-2,0xedb691),person('Gurdeep',0x3d7690,6,-2,0xb77c52),person('Alysha',0x34343b,-8,2,0xd99b76),person('Ashish',0x34343b,8,2,0x985c40),person('Naomi',0x34343b,-4,-3,0xf0c6a3),person('Shintaro',0x34343b,4,-3,0xe5b48b),person('Prince',0x34343b,0,-3,0xc48c66)];const types=['Coffee','Water','Juice','Croissant'],colors=[0x74412a,0x86c8ed,0xffa229,0xe5b35d];const stations=types.map((name,i)=>{let x=-6+i*4,z=-5.5;box(scene,0x674b39,x,.55,z,3,1.1,1.2);box(scene,0xf4e4c8,x,1.15,z,3.1,.15,1.3);for(let j=-1;j<=1;j++)cyl(scene,colors[i],x+j*.55,1.4,z,.18,.35);return {x,z,name,i}});const tables=[[-6,0],[-2,0],[2,0],[6,0],[-3,4],[3,4]].map(([x,z],i)=>{cyl(scene,0x805c40,x,.45,z,.18,.9);cyl(scene,0xfff0d8,x,.95,z,1.05,.18);for(let a of [-1,1]){conferenceChair(scene,x+a*1.35,0,z,-a*Math.PI/2);let p=person('',i%2?0xa36a83:0x527e78,x+a*1.35,z);p.g.rotation.y=-a*Math.PI/2;p.g.scale.setScalar(.78)}return {x,z,order:i%4,at:0}});
 
 // Hyatt-inspired foyer: timber slats, glazing and patterned meeting-room carpet.
 
@@ -292,17 +325,19 @@ if((!visibilityOptions.staff&&helpers.some(p=>labelText===p.name||labelText.star
 const toolbar=document.querySelector('header');
 const facesButton=document.createElement('button');facesButton.textContent='Faces';
 const gallery=document.createElement('dialog');gallery.style.cssText='width:min(94vw,780px);background:#142831;color:white;border:1px solid #926f48;border-radius:18px;padding:16px;text-align:center';
-gallery.innerHTML='<button style="float:right">Close</button><h3>Banquet Legends · Team</h3><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(135px,38vw),1fr));gap:10px"></div>';
-document.body.append(gallery);gallery.querySelector('button').onclick=()=>gallery.close();
+gallery.innerHTML='<button style="float:right">Close</button><h3>Banquet Legends · Team</h3><div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px"></div>';
+gallery.id='cast';document.head.insertAdjacentHTML('beforeend','<style>#cast::backdrop{background:#09121dba}#cast>div>div{position:relative;font-weight:700}#cast img{border:2px solid #101627}#cast small{display:block;color:#ffe37d;font-style:italic;font-size:13px}@media(max-width:570px){#cast>div{grid-template-columns:repeat(2,minmax(0,1fr))!important}}</style>');document.body.append(gallery);gallery.querySelector('button').onclick=()=>gallery.close();
 facesButton.onclick=()=>{
  gallery.showModal();const grid=gallery.querySelector('div');if(grid.children.length)return;
  const studio=new T.Scene(),lens=new T.PerspectiveCamera(31,1,0.1,10),photo=new T.WebGLRenderer({antialias:true});
  photo.setSize(320,320);studio.background=new T.Color(0x355460);
  const key=new T.DirectionalLight(0xfff4df,1.8);key.position.set(-2,4,5);studio.add(key,new T.HemisphereLight(0xffffff,0xffe3ce,1.7));
- lens.position.set(.21,1.55,2.56);lens.lookAt(0,1.46,0);
- for(const p of [player,...helpers]){
- const m=p.g.clone();m.visible=true;m.position.set(0,0,0);m.rotation.set(0,0,0);studio.add(m);photo.render(studio,lens);
- const card=document.createElement('div'),img=new Image();img.src=photo.domElement.toDataURL();img.style.cssText='width:100%;border-radius:12px;display:block;margin-bottom:5px';card.append(img,p.name);grid.append(card);studio.remove(m)
+ lens.position.set(.03,1.55,2.67);lens.lookAt(0,1.46,0);
+ const poses={Alysha:[-.32,-.08,"Let’s do this!"],Ashish:[.16,.04,"All under control!"],Naomi:[-.12,.14,"Good vibes!"],Gurdeep:[.12,.11,"Coffee first!"],Victor:[-.08,-.16,"No stress!"],Shintaro:[.05,-.03,"Oops!"],Prince:[-.09,.08,"Ready to serve!"],Liners:[-.29,.04,"Cool bro!"]};
+ for(const [name,[yaw,tilt,quote]] of Object.entries(poses)){
+ const p=[player,...helpers].find(q=>q.name===name);
+ const m=p.g.clone();m.visible=true;m.position.set(0,0,0);m.rotation.set(0,yaw,0);m.children.find(o=>o.isGroup&&o.position.y===1.51).rotation.z=tilt;studio.background=new T.Color(0xffdc56);studio.add(m);photo.render(studio,lens);
+ const card=document.createElement('div'),img=new Image();img.src=photo.domElement.toDataURL();img.style.cssText='width:100%;border-radius:12px;display:block;margin-bottom:5px';const caption=document.createElement("small");caption.textContent=quote;card.append(img,p.name,caption);grid.append(card);studio.remove(m)
  }
  photo.dispose();photo.forceContextLoss()
 };
