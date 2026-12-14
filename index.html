@@ -63,7 +63,7 @@ function headModel(parent,name,skin,hair,fw,fh,fd,variant){
  }
  if(prince){
  oval(col,0,.337,0,.445,.282,.436);
- for(let i=0;i<3;i++)for(const a of [-1,1])oval(i===1?0x282937:0x202131,a*.163,.302+i*.061,.245-i*.044,.305,.074,.154).rotation.z=a*.54;
+ for(let i=0;i<3;i++)for(const a of [-1,1])oval(i===1?0x282937:0x202131,a*.133,.303+i*.049,.282-i*.039,.255,.071,.145).rotation.z=a*.38;
  oval(col,0,.56,-.065,.176,.105,.147)
  }else if(name==='Victor'){
  for(const a of [-1,1]){
@@ -336,7 +336,7 @@ facesButton.onclick=()=>{
  const poses={Alysha:[-.32,-.08,"Let’s do this!"],Ashish:[.16,.04,"All under control!"],Naomi:[-.12,.14,"Good vibes!"],Gurdeep:[.12,.11,"Coffee first!"],Victor:[-.08,-.16,"No stress!"],Shintaro:[.05,-.03,"Oops!"],Prince:[-.09,.08,"Ready to serve!"],Liners:[-.29,.04,"Cool bro!"]};
  for(const [name,[yaw,tilt,quote]] of Object.entries(poses)){
  const p=[player,...helpers].find(q=>q.name===name);
- const m=p.g.clone();m.visible=true;m.position.set(0,0,0);m.rotation.set(0,yaw,0);m.children.find(o=>o.isGroup&&o.position.y===1.51).rotation.z=tilt;studio.background=new T.Color(0xffdc56);studio.add(m);photo.render(studio,lens);
+ const m=p.g.clone();if(p.tray&&name!=='Gurdeep')m.children[p.g.children.indexOf(p.tray)].visible=false;m.visible=true;m.position.set(0,0,0);m.rotation.set(0,yaw,0);m.children.find(o=>o.isGroup&&o.position.y===1.51).rotation.z=tilt;studio.background=new T.Color(0xffdc56);studio.add(m);photo.render(studio,lens);
  const card=document.createElement('div'),img=new Image();img.src=photo.domElement.toDataURL();img.style.cssText='width:100%;border-radius:12px;display:block;margin-bottom:5px';const caption=document.createElement("small");caption.textContent=quote;card.append(img,p.name,caption);grid.append(card);studio.remove(m)
  }
  photo.dispose();photo.forceContextLoss()
