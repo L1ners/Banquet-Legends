@@ -393,7 +393,7 @@ for(const m of concourse54.children){
  if(m.position.y!==.04)continue;
  const {width,depth}=m.geometry.parameters;
  if(width>1)finish(m,stoneTex,width,depth,4,.48);
- else m.material.color.setHex(0xd6c9b7)
+ else finishes.push([m,m.material,new T.MeshStandardMaterial({color:0xd6c9b7,roughness:.48})])
 }
 for(const o of walls){
  const {m,x,z,w,d}=o;
@@ -411,6 +411,15 @@ for(const side of [-1,1]){
  for(const height of [4.6,8.6,12.5]){
  const line=box(ceiling,0xfff5e5,-10,height,side*(11.75-(height-.1)*.442-.18),51.5,.064,.12);
  line.material.emissive.setHex(0xffeed6);line.castShadow=false
+ }
+}
+for(const end of [-35.75,15.75]){
+ const cap=new T.Shape();cap.moveTo(-11.75,3.07);cap.lineTo(11.75,3.07);cap.lineTo(6.26,13.35);cap.lineTo(-6.26,13.35);cap.closePath();
+ const facade=new T.Mesh(new T.ShapeGeometry(cap),new T.MeshStandardMaterial({color:0x5c544e,side:T.DoubleSide}));
+ facade.rotation.y=Math.PI/2;facade.position.x=end;ceiling.add(facade);
+ for(let i=-22;i<=22;i++){
+ const h=Math.min(10.1,(11.72-Math.abs(i*.5))*1.84);
+ const slat=box(ceiling,0x978778,end+(end<0?.08:-.08),3.08+h/2,i*.5,.12,h,.104);slat.castShadow=false
  }
 }
 const roof=box(ceiling,0xabc8d7,-10,13.32,0,51.5,.1,12.8);roof.material.emissive.setHex(0x819aaa);roof.castShadow=false;
